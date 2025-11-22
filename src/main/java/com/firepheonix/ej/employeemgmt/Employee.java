@@ -1,7 +1,12 @@
 package com.firepheonix.ej.employeemgmt;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "employees")
 public class Employee {
-    private int id;
+    @Id
+    private Integer id;
     private String fullName;
     private String workEmail;
     private String jobTitle;
@@ -13,8 +18,8 @@ public class Employee {
         this.jobTitle = jobTitle;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
     public String getWorkEmail() { return workEmail; }
