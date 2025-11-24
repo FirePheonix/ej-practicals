@@ -1,6 +1,8 @@
 package com.firepheonix.ej.employeemgmt.controller;
 
+import com.firepheonix.ej.employeemgmt.DepartmentAssignment;
 import com.firepheonix.ej.employeemgmt.Employee;
+import com.firepheonix.ej.employeemgmt.repository.DepartmentAssignmentRepository;
 import com.firepheonix.ej.employeemgmt.repository.EmployeeRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,9 +15,11 @@ import java.util.List;
 @RestController
 public class EmployeeApiController {
     private final EmployeeRepository employeeRepository;
+    private final DepartmentAssignmentRepository assignmentRepository;
 
-    public EmployeeApiController(EmployeeRepository employeeRepository) {
+    public EmployeeApiController(EmployeeRepository employeeRepository, DepartmentAssignmentRepository assignmentRepository) {
         this.employeeRepository = employeeRepository;
+        this.assignmentRepository = assignmentRepository;
     }
 
     @GetMapping("/employees")
@@ -49,3 +53,17 @@ public class EmployeeApiController {
         return employeeRepository.findAll(Sort.by("fullName"));
     }
 }
+
+    @GetMapping("/assignments")
+    public java.util.List<DepartmentAssignment> listAssignments() {
+        return assignmentRepository.findAll();
+    }
+
+    @PostMapping("/employees/{employeeId}/assignments")
+    public ResponseEntity<DepartmentAssignment> addAssignment(@PathVariable int employeeId, @RequestBody DepartmentAssignment assignment) {
+        return employeeRepository.findById(employeeId).map(emp -> {
+            assignment.setEmployee(emp);
+            return ResponseEntity.ok(assignmentRepository.save(assignment));
+        }).orElse(ResponseEntity.notFound().build());
+    }
+
