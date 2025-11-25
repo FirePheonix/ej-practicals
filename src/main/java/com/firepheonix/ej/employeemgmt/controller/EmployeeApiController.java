@@ -28,7 +28,7 @@ public class EmployeeApiController {
     }
 
     @PostMapping("/employees")
-    public Employee create(@RequestBody Employee employee) {
+    public Employee create(@jakarta.validation.Valid @RequestBody Employee employee) {
         return employeeRepository.save(employee);
     }
 
@@ -66,4 +66,5 @@ public class EmployeeApiController {
             return ResponseEntity.ok(assignmentRepository.save(assignment));
         }).orElse(ResponseEntity.notFound().build());
     }
+
 

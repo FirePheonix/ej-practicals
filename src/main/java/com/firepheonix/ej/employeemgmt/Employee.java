@@ -2,6 +2,8 @@ package com.firepheonix.ej.employeemgmt;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,9 +11,17 @@ import java.util.List;
 @Table(name = "employees")
 public class Employee {
     @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @NotBlank(message = "Employee full name is required")
     private String fullName;
+
+    @NotBlank(message = "Work email is required")
+    @Email(message = "Please provide a valid work email address")
     private String workEmail;
+
+    @NotBlank(message = "Job title is required")
     private String jobTitle;
 
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
