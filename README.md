@@ -2,8 +2,6 @@
 
 **Spring Boot 4.x** Maven project (`spring-boot-starter-parent`, `SpringApplication.run`, embedded Tomcat). REST service for **HR-style employee records** and **department assignments**, built as a semester-style Enterprise Java project: JPA + MySQL, validation, pagination, security, and MockMvc tests.
 
-See **[DIFFERENCES.md](DIFFERENCES.md)** for how this domain differs from a typical student/course lab project.
-
 ## Quick start
 
 **Prerequisites:** Java 17+, MySQL 8 on `localhost:3306`

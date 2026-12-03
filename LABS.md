@@ -78,4 +78,4 @@ Configured OpenJDK 21, `JAVA_HOME`, and IntelliJ linked to the JDK.
 
 ## Lab 11 — Documentation (30 Nov – 1 Dec)
 
-- `README.md`, `LABS.md`, and `DIFFERENCES.md` (comparison vs student/course variant).
+- `README.md` and `LABS.md`.
